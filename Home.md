@@ -4,7 +4,7 @@ Mortal Engine is a morphological engine, which allows you to create morphologica
 # Getting Started
 * Review some basic [[big-picture concepts|Big picture concepts]]
 * [[How to use the program]]
-* [[A suggested workflow]]
+* [[A suggested workflow|Workflow]]
 
 
 
@@ -39,6 +39,6 @@ My initial interest was in creating a spellchecking system for an agglutinative 
 
 So initially the goal was to create a full morphological model that could be compiled into something Hunspell-compatible; it was going to be called Meta-Hunspell. As one would expect, however, I quickly thought of more interesting things to do with a morphological engine, and I've never come back to the Meta-Hunspell idea.
 
-Right at the beginning of grad school, I took a course in language technology. The textbook for the course mentioned that one application of computational linguistics was to create a spellchecker. I remember very distinctly that I thought that was about the saddest and least interesting thing a linguist could use a computer to do! How time changes our perspective. In fact, this project has not been terribly interesting from a linguistic perspective, but it has been interesting from a programming perspective, and particularly as I've tried to think about the most straightforward format for the input files.
-
 I was just about to rename the project from “Meta-Hunspell” to “Morphological Engine,” when the Bard provided a little inspiration for the current, more colorful name. Also, it can be a bit of a killer to use.
+
+Right at the beginning of grad school, I took a course in language technology. The textbook for the course mentioned that one application of computational linguistics was to create a spellchecker. I remember very distinctly that I thought that was about the saddest and least interesting thing a linguist could use a computer to do! How time changes our perspective. In fact, this project has not been terribly interesting from a linguistic perspective, but it has been interesting from a programming perspective, and particularly as I've tried to think about the most straightforward format for the input files.
