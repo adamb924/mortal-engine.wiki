@@ -1,5 +1,3 @@
-# Workflow
-
 In the course of developing a morphological model, you're going to be keeping track of a few files:
 
 * The morphology file (which you created)
