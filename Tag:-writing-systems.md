@@ -1,6 +1,6 @@
 The `<writing-systems>` tag defines the writing systems for a morphology file. 
 
-```
+```xml
 <writing-systems>
     <writing-system name="Kiwakanda Arabic Orthography" lang="wk-AR" font="Adobe Arabic" font-size="24" right-to-left="true"/>
     <writing-system name="Kiwakanda IPA" lang="wk-IPA" font="Times New Roman" font-size="18" right-to-left="false"/>
@@ -20,13 +20,13 @@ The following attributes are intended to be used in GUI applications. They don't
 ## Linking to an external file
 If you're creating several test files, you may wish to put your writing systems in a separate file. To do that, instead of the long form above, you just use the `src` attribute.
 
-```
+```xml
 <writing-systems src="writing-systems.xml"/>
 ```
 
 In that case, `writing-systems.xml` should be an XML file with a full `<writing-systems>` tag as the root element:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <writing-systems>
     <writing-system name="Kiwakanda Arabic Orthography" lang="wk-AR" font="Adobe Arabic" font-size="24" right-to-left="true"/>
