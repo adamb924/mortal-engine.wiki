@@ -1,7 +1,7 @@
 In the course of developing a morphological model, you're going to be keeping track of a few files:
 
-* The morphology file (which you created)
-* The test file (which you created)
+* The [[morphology file|Morphology files]] (which you created)
+* The [[test file|Test files]] (which you created)
 * The output file (which Mortal Engine creates)
 * The error log file (which Mortal Engine creates)
 
