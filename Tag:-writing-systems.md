@@ -1,4 +1,4 @@
-The `<writing-systems>` tag defines the writing systems for a morphology file. 
+The `<writing-systems>` tag defines the writing systems for a [[morphology file|Morphology files]]. 
 
 ```xml
 <writing-systems>
