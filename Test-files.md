@@ -83,4 +83,5 @@ Success: Suggestion 1: The input unknownlar (wk-LA) produced ([Stem], [Stem][Plu
 * Each `input` or `output` has the `lang` attribute. This is the `lang` identifier from the [[\<writing-systems>|Tag: writing systems]] tag.
 * All of the `label` attributes are optional. They will be displayed in the output file. I have found it helpful for the label to be a short description of why the test is there, e.g., “Vowel-final stems should lenite”.
 * In recognition tests, don't neglect tests where the result should be “no”. This is particularly important when you're testing allomorphy.
+* If you'd like to output a line of text in a test file, use the `<message>` tag (e.g., `<message>My message</message>`).
 * If you'd like to create a blank line between tests in the output, use the `<blank/>` tag.
