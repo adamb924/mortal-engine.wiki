@@ -12,6 +12,8 @@ A writing system is just a way to represent the language. It could be orthograph
 
 One of the neat things you can do with Mortal Engine is transduce between writing systems easily. You could use it to convert a text from one orthography to another, or from orthography to phonetic transcription, or from phonetic transcription to orthography.
 
+See [[\<writing-systems>]].
+
 ## Parsing
 A parsing in Mortal Engine is just a string of morphemes. These are always written like this: `[Stem][Plural][Accusative]`
 
