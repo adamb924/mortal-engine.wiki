@@ -1,6 +1,6 @@
 A test file contains a bunch of tests of your model. When you think about it, there's no point in having a morphological model if you don't know that it works correctly. So the test file is just as important as the morphology file. As I note elsewhere, a smart way to work would be to write the test file first, and then write the morphology file.
 
-The example below is `test-gallery.xml` from the repository (`examples/test-gallery.xml`). Different elements of the file are explained using comments. The file `examples/03-Optional-Affixes.xml` is just chosen as a convenience. Suffice to say that the language has a bare stem “ata” and a plural suffix “lar” (in Arabic script, “آتا” and “لار”).
+The example below is `test-gallery.xml` from the repository (`examples/test-gallery.xml`). Different elements of the file are explained using comments. The file `examples/03-Optional-Affixes.xml` is just chosen as a convenience. Suffice it to say that the language has a bare stem “ata” and a plural suffix “lar” (in Arabic script, “آتا” and “لار”).
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
