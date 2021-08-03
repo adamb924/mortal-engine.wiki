@@ -63,8 +63,24 @@ The example below is `test-gallery.xml` from the repository (`examples/test-gall
 </tests>
 ```
 
-Notes:
-* Note that each `input` or `output` has the `lang` attribute. This is the `lang` identifier from the [[\<writing-systems>|Tag: writing systems]] tag.
+You can run this file with this command:
+
+```
+met test-gallery.xml output.txt --verbose
+```
+
+It should produce the following in `output.txt`:
+
+```
+Schema: Just a single schema in this example [03-Optional-Affixes.xml]
+Success: Acceptance of a correctly affixed form: The input atalar (wk-LA) was accepted by the model, which is correct. [Stem][Plural]
+Success: Check that the correct morphemes are selected: The input atalar (wk-LA) produced [Stem][Plural], which is correct.
+Success: Changing writing systems: The input atalar (wk-LA) produced (آتالار (wk-AR)), which is correct.
+Success: Suggestion 1: The input unknownlar (wk-LA) produced ([Stem], [Stem][Plural]), which is correct.
+```
+
+## Notes
+* Each `input` or `output` has the `lang` attribute. This is the `lang` identifier from the [[\<writing-systems>|Tag: writing systems]] tag.
 * All of the `label` attributes are optional. They will be displayed in the output file. I have found it helpful for the label to be a short description of why the test is there, e.g., “Vowel-final stems should lenite”.
 * In recognition tests, don't neglect tests where the result should be “no”. This is particularly important when you're testing allomorphy.
 * If you'd like to create a blank line between tests in the output, use the `<blank/>` tag.
