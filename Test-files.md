@@ -5,7 +5,10 @@ The example below is `test-gallery.xml` from the repository (`examples/test-gall
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- <tests> is the root element -->
-<tests>
+<tests
+    xmlns="https://www.adambaker.org/mortal-engine/tests"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://www.adambaker.org/mortal-engine/tests me-tests.xsd">
 
     <!-- The <tests> element contains one or more <schema> elements. 
          There is no requirement to use more than one schema. It just
