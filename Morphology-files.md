@@ -36,3 +36,47 @@ A [[\<fork>|Tag: fork]] is a fork in the parsing. It contains one or more paths.
 A [[\<sequence>|Tag: sequence]] is like a dumb fork: a sequence of morphemes (or other nodes) that can occur as a group, or not.
 
 A [[\<jump>|Tag: tag]] jumps you to another node in the morphology—anywhere in the morphology, not just in the same model. So, within a verb model, you could have a parsing that hits a nominalizer, and then use a `<jump>` tag to jump over to a node in the noun model, so that you can append your nominal morphology.
+
+# Multiple Models
+Most (every?) language will require more than one morphological model. Below is an example (from [[examples/09-Multiple-Models.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/09-Multiple-Models.xml]]) of a model that selects different stems from the stem list and adds different suffixes to them.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<morphology
+    xmlns="https://www.adambaker.org/mortal-engine"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://www.adambaker.org/mortal-engine morphology.xsd">
+    <writing-systems src="writing-systems.xml"/>
+    <!-- this model is for nouns, which can take the 'Case' suffix -->
+    <model label="Nouns">
+        <stem-list label="Stem">
+            <filename>01-stems.xml</filename>
+            <matching-tag>noun</matching-tag>
+        </stem-list>
+        <morpheme label="Case">
+            <allomorph>
+                <form lang="wk-LA">Case</form>
+            </allomorph>
+        </morpheme>
+    </model>
+    <!-- this model is for nouns, which can take the 'Tense' suffix -->
+    <model label="Verbs">
+        <stem-list label="Stem">
+            <filename>01-stems.xml</filename>
+            <matching-tag>verb</matching-tag>
+        </stem-list>
+        <morpheme label="Tense">
+            <allomorph>
+                <form lang="wk-LA">Tense</form>
+            </allomorph>
+        </morpheme>
+    </model>
+</morphology>
+```
+The result is that the “Tense” suffix can occur only after verbs, and the “Case” suffix can occur only after nouns.
+```
+Success: The input bilTense (wk-LA) was accepted by the model, which is correct. [Stem][Tense]
+Success: The input bilCase (wk-LA) was rejected by the model, which is correct. 
+Success: The input ataTense (wk-LA) was rejected by the model, which is correct. 
+Success: The input ataCase (wk-LA) was accepted by the model, which is correct. [Stem][Case]
+```
