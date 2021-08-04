@@ -44,5 +44,5 @@ It is possible to have a `<sequence>` without the `<optional/>` tag, but that wo
 
 Any node can occur within a `<sequence>`, not just `<morpheme>` nodes.
 
-In particular, you can put a [[\<jump>|Tag: tag]] tag into a `<sequence>`. For instance, you could add a nominalizer morpheme, and then jump to the a node in the noun model.
+In particular, you can put a [[\<jump>|Tag: jump]] tag into a `<sequence>`. For instance, you could add a nominalizer morpheme, and then jump to the a node in the noun model.
 
