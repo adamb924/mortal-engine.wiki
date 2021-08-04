@@ -1,6 +1,6 @@
 A `<fork>` contains multiple `<path>` elements. The parser can follow any of the paths during the course of the parsing. 
 
-The example below (from [[examples/07-Forks.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/07-Forks]]) abandons the pretense of real language in favor of clarity.
+The example below (from [[examples/07-Forks.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/07-Forks.xml]]) abandons the pretense of real language in favor of clarity.
 
 Informally: There is a verb stem. This is obligatorily followed by either the “\_PRESENT_” suffix or the “\_FUTURE_” suffix. Following the “\_PRESENT_” suffix, there are agreement suffixes “present.1s” and “present.2s”; and there are also agreement suffixes specific to the future tense. (The names are mnemonic to make the results clear.) The example uses a `<fork>` element with two `<path>` elements, one for the present and one for the future.
 
