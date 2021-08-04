@@ -64,3 +64,12 @@ As shown in the example above, the `<jump>` tag does not identify nodes with lab
 It is not required that the `id` attribute be identified “before” it is used. It can occur anywhere in the document.
 
 ## Further options
+Unlike other nodes, the way to make a `<jump>` node optional is to use the `optional` attribute: `<jump to="case-suffix" optional="true"/>`. (There's nothing profound behind this; `<jump>` just looks nicer as a self-closing tag.)
+
+Another option is to require the target node to match: `<jump to="case-suffix" target-node-required="true"/>`. This is illustrated in [[examples/11-Jumps-2.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/11-Jumps-2.xml]]. There are just two differences from the previous example:
+* Instead of `<jump to="case-suffix"/>` we have `<jump to="case-suffix" target-node-required="true"/>`
+* The node `<morpheme label="Case" id="case-suffix">` has been made optional.
+
+Setting `target-node-required="true"` overrides the optionality of `<morpheme label="Case" id="case-suffix">`, 
+
+Because the only difference is that single line, we can just review the ouput
