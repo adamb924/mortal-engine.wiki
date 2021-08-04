@@ -1,4 +1,4 @@
-Morphology files specify the morphological structure of the language. Here is an example of a [[minimal morphology file|https://github.com/adamb924/mortal-engine/blob/main/examples/00-Minimal.xml]]:
+Morphology files specify the morphological structure of the language. Here is an example of a minimal morphology file ([[examples/00-Minimal.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/00-Minimal.xml]]):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
