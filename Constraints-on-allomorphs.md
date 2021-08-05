@@ -40,7 +40,12 @@ There can be any number of constraints. If any of the constraints is not satisfi
   - [[Word final constraint]]
   - [[Bound morpheme constraint]]
 
-## Constraints on morphemes
+## Making life easier
+Because languages tend to reuse the same phonological environments over again, it is helpful to have a [[shared constraints|Shared constraints]] that you can reuse within your morphology file. This saves a lot of copy/paste work, and it makes your code more readable.
+
+Along that same line, you can also generate your allomorphs algorithmically with the [[\<create-allomorphs>|Tag: create-allomorphs]] tag.
+
+### Constraints on morphemes
 Constraints that have to do with allomorphy should go in `<allomorph>` tags, but if you have constraints that apply to entire morphemes—presumably this would something to do with morphosyntax—they can be placed in the `<morpheme>` tag:
 
 ```xml
@@ -63,8 +68,3 @@ Constraints that have to do with allomorphy should go in `<allomorph>` tags, but
 </morpheme>
 ```
 (Under the hood: This is just a shorthand notation. Mortal Engine will add all of the morpheme-level constraints to each allomorph.)
-
-## Making life easier still
-Because languages tend to reuse the same phonological environments over again, it is helpful to have a [[shared constraints|Shared constraints]] that you can reuse within your morphology file. This saves a lot of copy/paste work, and it makes your code more readable.
-
-Along that same line, you can also generate your allomorphs algorithmically with the [[\<create-allomorphs>|Tag: create-allomorphs]] tag.
