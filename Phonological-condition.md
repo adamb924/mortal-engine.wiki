@@ -62,5 +62,27 @@ Suppose you wanted the very next letter to be a vowel. The regular expression fo
 
 I acknowledge that this is not much of a tutorial. There are lots of places you can learn about regular expressions.
 
+To complete the example, we can see from the output below that we've implemented a basic ATR harmony system.
+```
+Classifiers are obligatory (i.e., no bare stems)
+Success: The input sɪn (wk-LA) was rejected by the model, which is correct. 
+Words with ATR vowels get an ATR classifier
+Success: The input esit (wk-LA) was accepted by the model, which is correct. [Classifier][Stem]
+Success: The input eben (wk-LA) was accepted by the model, which is correct. [Classifier][Stem]
+Success: The input emot (wk-LA) was accepted by the model, which is correct. [Classifier][Stem]
+Words with ATR vowels can't take a non-ATR classifier
+Success: The input ɛsit (wk-LA) was rejected by the model, which is correct. 
+Success: The input ɛben (wk-LA) was rejected by the model, which is correct. 
+Success: The input ɛmot (wk-LA) was rejected by the model, which is correct. 
+Non-ATR words take a non-ATR classifier
+Success: The input ɛsɪn (wk-LA) was accepted by the model, which is correct. [Classifier][Stem]
+Success: The input ɛkɛm (wk-LA) was accepted by the model, which is correct. [Classifier][Stem]
+Success: The input ɛkɔŋ (wk-LA) was accepted by the model, which is correct. [Classifier][Stem]
+Non-ATR words cannot take an ATR classifier
+Success: The input esɪn (wk-LA) was rejected by the model, which is correct. 
+Success: The input ekɛm (wk-LA) was rejected by the model, which is correct. 
+Success: The input ekɔŋ (wk-LA) was rejected by the model, which is correct. 
+```
+
 ## Tag conditions vs. phonological conditions
 As noted above, you can also use [[tag match conditions|Tag match condition]] to make phonological distinctions. If you use tags, then you have to add them manually. In general, if you can make a phonological condition work, then that will be easier, because it's automatic. But there may be a bunch of exceptions in the language, or the orthography of a language may not record all of the phonetic information you need to distinguish between words. In that case, it's necessary to use a tag match condition instead of a phonological condition.
