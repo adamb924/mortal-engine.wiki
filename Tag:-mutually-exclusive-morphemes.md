@@ -20,6 +20,8 @@ Here is an example of the node (from [[examples/05-Mutually-Exclusive.xml|https:
 ```
 In this example the `<mutually-exclusive-morphemes>` has the `<optional/>` marker, so a word doesn't *have* to have one of the morphemes. If it were not optional, then the word would have to have exactly one of the morphemes.
 
+None of the `<morpheme>` tags within `<mutually-exclusive-morphemes>` can have the `<optional/>` tag—that would defeat the purpose.
+
 The `label` attribute will never show up in parsings, it's just there as a reminder for what the set of morphemes is.
 
 The `<mutually-exclusive-morphemes>` is essentially a simplified [[\<fork>|Tag: fork]].
