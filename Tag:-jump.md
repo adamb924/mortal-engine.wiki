@@ -19,6 +19,7 @@ This code is from [[examples/10-Jumps.xml|https://github.com/adamb924/mortal-eng
             <matching-tag>noun</matching-tag>
         </stem-list>
         <morpheme label="Case" id="case-suffix">
+            <optional/>
             <allomorph>
                 <form lang="wk-LA">Case</form>
             </allomorph>
@@ -36,17 +37,18 @@ This code is from [[examples/10-Jumps.xml|https://github.com/adamb924/mortal-eng
                     <form lang="wk-LA">inf</form>
                 </allomorph>
             </morpheme>
-            <jump to="case-suffix"/>
+            <jump to="case-suffix" optional="false" target-node-required="false"/>
         </sequence>
     </model>
 </morphology>
 ```
-(In a proper language, the infinitive+jump sequence would be probably be one `<path>` in a [[\<fork>|Tag: fork]] element, with the other paths being various finite inflections.)
+Unlike other nodes, the way to make a `<jump>` node optional is to use the `optional` attribute: `<jump to="case-suffix" optional="true"/>`. You must use this attribute, and set it to either `true` or `false`. (There's nothing profound behind this; `<jump>` just looks nicer as a self-closing tag.)
 
 The output of the tests in [[examples/all-examples.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/all-examples.xml]] shows the result: you can only add case suffixes onto a verb if there is an infinitive suffix.
 
 ```
-Case suffixes go on nouns
+Case suffixes can go on nouns
+Success: The input don (wk-LA) was accepted by the model, which is correct. [Stem]
 Success: The input donCase (wk-LA) was accepted by the model, which is correct. [Stem][Case]
 Case suffixes don't go on verbs
 Success: The input bilCase (wk-LA) was rejected by the model, which is correct. 
@@ -56,6 +58,8 @@ Success: The input bilinfCase (wk-LA) was accepted by the model, which is correc
 (Obviously) Infinitive suffixes don't go on nouns
 Success: The input doninf (wk-LA) was rejected by the model, which is correct. 
 ```
+(In a proper language, the infinitive+jump sequence would be probably be one `<path>` in a [[\<fork>|Tag: fork]] element, with the other paths being various finite inflections.)
+
 ## How to identify a node
 As shown in the example above, the `<jump>` tag does not identify nodes with labels, but with the `id` attribute. The id `case-suffix` is created in `<morpheme label="Case" id="case-suffix">`. Then it is referenced in `<jump to="case-suffix"/>`.
 
@@ -63,13 +67,33 @@ As shown in the example above, the `<jump>` tag does not identify nodes with lab
 
 It is not required that the `id` attribute be identified “before” it is used. It can occur anywhere in the document.
 
-## Further options
-Unlike other nodes, the way to make a `<jump>` node optional is to use the `optional` attribute: `<jump to="case-suffix" optional="true"/>`. (There's nothing profound behind this; `<jump>` just looks nicer as a self-closing tag.)
+## Requiring the target node to match
+Another option is to require the target node to match, using the attribute `target-node-required="true"`. This is illustrated in [[examples/11-Jumps-2.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/11-Jumps-2.xml]]. The only difference from the previous example is that instead of `<jump to="case-suffix" optional="false"/>` we have `<jump to="case-suffix" optional="false" target-node-required="true"/>`
 
-Another option is to require the target node to match: `<jump to="case-suffix" target-node-required="true"/>`. This is illustrated in [[examples/11-Jumps-2.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/11-Jumps-2.xml]]. There are just two differences from the previous example:
-* Instead of `<jump to="case-suffix"/>` we have `<jump to="case-suffix" target-node-required="true"/>`
-* The node `<morpheme label="Case" id="case-suffix">` has been made optional.
+Setting `target-node-required="true"` overrides the optionality of `<morpheme label="Case" id="case-suffix">`, to make it a required node.
 
-Setting `target-node-required="true"` overrides the optionality of `<morpheme label="Case" id="case-suffix">`, 
+Because the only difference is that single line, we can just review the output of [[examples/all-examples.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/all-examples.xml]]:
 
-Because the only difference is that single line, we can just review the ouput
+```
+Case suffixes go on nouns
+Success: The input don (wk-LA) was accepted by the model, which is correct. [Stem]
+Success: The input donCase (wk-LA) was accepted by the model, which is correct. [Stem][Case]
+Case suffixes don't go on verbs
+Success: The input bilCase (wk-LA) was rejected by the model, which is correct. 
+Infinitive suffixation, without a case suffix, is no longer possible
+Success: The input bilinf (wk-LA) was rejected by the model, which is correct. 
+Infinitive suffixation, with subsequent case affixation
+Success: The input bilinfCase (wk-LA) was accepted by the model, which is correct. [Stem][Infinitive][Case]
+(Obviously) Infinitive suffixes don't go on nouns
+Success: The input doninf (wk-LA) was rejected by the model, which is correct. 
+```
+
+## Limitations on jumps
+There in an important limitation on jumps: every `<jump>` tag gets one jump per parsing. This is to deal with the possibility of infinitely long parsings. This slows down generations. ;-)
+
+To be concrete, if in the example above there was another `<jump>` from the noun model to the verb model, then:
+* You could jump from the verb model to the noun model.
+* And you could jump back from the noun model to the verb model.
+* But after that, you could not jump for a second time to the noun model.
+
+This should really not be a problem, unless you're using `<jump>` tags the way a beginning programmer uses `goto` statements.
