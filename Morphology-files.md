@@ -26,7 +26,7 @@ A variety of things can go inside the `<morphology>` tag. I've put them into thr
 A stem list is list of stems from the language, i.e., the lexicon. There are two different types of stem lists. The one above is a simple [[\<stem-list>|Tag: stem list]]; it loads a list of stems that is specified in another XML file (`01-stems.xml` above). The other type is [[\<sqlite-stem-list>|Tag: sqlite stem list]], which reads the stems from a [[SQLite|https://www.sqlite.org/index.html]] database.
 
 ## Morphemes
-The [[\<morpheme>|Tag: morpheme]] is the superstar of any morphological model, as you'd expect. (Suggested opening line for your Intro to Linguistics paper: “Morphemes are very important to morphology.”) Morphemes and stem lists are the only nodes that “eat” segments in a parsing (or “produce” them in a generation).
+The [[\<morpheme>|Tag: morpheme]] is the superstar of any morphological model, as you'd expect. (Suggested hook for your Linguistics 101 term paper: “Morphemes are very important to morphology.”) Morphemes and stem lists are the only nodes that “eat” segments in a parsing (or “produce” them in a generation).
 
 ## Control structures (forks, paths, etc.)
 The [[\<mutually-exclusive-morphemes>|Tag: mutually exclusive morphemes]] tag is used when the language offers a choice of one of a set of morphemes. For instance, you generally just get one possessive morpheme. So a `<mutually-exclusive-morphemes>` would have each possessive morpheme: first singular, first plural, second singular, etc.
