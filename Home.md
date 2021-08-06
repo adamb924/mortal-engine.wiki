@@ -3,10 +3,12 @@ Mortal Engine is a morphological engine, which allows you to create morphologica
 
 # Getting Started
 * Review some basic [[big-picture concepts|Big picture concepts]]
-* [[How to use the program]]
+* [[How to use the command line utility|How to use the program]]
 * [[A suggested workflow|Workflow]]
 
+You'll want to develop familiarity with [[test files|Test files]] and [[morphology files|Morphology files]], the two types of files you'll be creating.
 
+Here are some [[technical details]] if you have arcane concerns.
 
 # For Linguists
 Mortal Engine has pretty basic linguistic assumptions, corresponding approximately to structuralist morphology. You're going to be defining morphemes and their allomorphs directly. (There is no provision for SPE-style rules, but you can create new allomorphs from a base allomorph procedurally.)
@@ -21,7 +23,7 @@ In terms of computational complexity, Mortal Engine allows you to define context
 Mortal Engine is released under the GNU General Public License v3.0.
 
 ## Building
-Mortal Engine's only dependency is [Qt](https://www.qt.io/), which you can download for free, and use under the LGPL license.
+Mortal Engine is written in C++. Its only dependency is [Qt](https://www.qt.io/), which you can download for free, and use under the LGPL license.
 
 I have developed and tested Mortal Engine on Windows, but I don't know of any reason it wouldn't work on other systems.
 
