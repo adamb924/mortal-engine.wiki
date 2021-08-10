@@ -5,6 +5,7 @@ Mortal Engine is a morphological engine, which allows you to create morphologica
 * Review some basic [[big-picture concepts|Big picture concepts]]
 * [[How to use the command line utility|How to use the program]]
 * [[A suggested workflow|Workflow]]
+* [[Take a look at the examples|Examples]]
 
 You'll want to develop familiarity with [[test files|Test files]] and [[morphology files|Morphology files]], the two types of files you'll be creating.
 
