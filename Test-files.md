@@ -88,3 +88,4 @@ Success: Suggestion 1: The input unknownlar (wk-LA) produced ([Stem], [Stem][Plu
 * In recognition tests, don't neglect tests where the result should be “no”. This is particularly important when you're testing allomorphy.
 * If you'd like to output a line of text in a test file, use the `<message>` tag (e.g., `<message>My message</message>`).
 * If you'd like to create a blank line between tests in the output, use the `<blank/>` tag.
+* You can add the `show-model` attribute to a particular schema if you just want to look at one model. E.g., `<schema show-model="true">`
