@@ -15,4 +15,4 @@ It is well worth figuring out how to tell Visual Studio where the XSD files are,
 Mortal Engine doesn't actually validate your input files when it reads them. You should do that beforehand—continuously, automatically, as Visual Studio Code will do for you. If your files don't validate correctly against the relevant XSDs, the program's behavior is undefined.
 
 ## Qt Version
-I've been developing this on Qt 5.15.1. If you have Qt 6, I don't think there will be any major incompatibilities, though perhaps they have moved some headers around, or renamed them.
+I've been developing this and testing it with Qt 5.15.1. It also builds on Qt 6, and I have done some limited testing there.
