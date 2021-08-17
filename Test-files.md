@@ -8,7 +8,7 @@ The example below is `test-gallery.xml` from the repository (`examples/test-gall
 <tests
     xmlns="https://www.adambaker.org/mortal-engine/tests"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="https://www.adambaker.org/mortal-engine/tests me-tests.xsd">
+    xsi:schemaLocation="https://www.adambaker.org/mortal-engine/tests tests.xsd">
 
     <!-- The <tests> element contains one or more <schema> elements. 
          There is no requirement to use more than one schema. It just
@@ -25,6 +25,15 @@ The example below is `test-gallery.xml` from the repository (`examples/test-gall
             <input lang="wk-LA">atalar</input>
             <should-be-accepted>yes</should-be-accepted>
         </recognition-test>
+
+        <recognition-test label="Acceptance of a correctly affixed form">
+            <input lang="wk-LA">this-is-not-a-good-input</input>
+            <should-be-accepted>no</should-be-accepted>
+        </recognition-test>
+
+		<!-- The following two shorthands are equivalent to the two previous tests -->
+		<accept lang="wk-LA">atalar</accept>
+		<reject lang="wk-LA">this-is-not-a-good-input</reject>
 
         <!-- A parsing test checks whether the model produces correct
             morphological analyses of your input. The <label> elements
@@ -77,9 +86,12 @@ It should produce the following in `output.txt`:
 ```
 Schema: Just a single schema in this example [03-Optional-Affixes.xml]
 Success: Acceptance of a correctly affixed form: The input atalar (wk-LA) was accepted by the model, which is correct. [Stem][Plural]
+Success: Acceptance of a correctly affixed form: The input this-is-not-a-good-input (wk-LA) was rejected by the model, which is correct. 
+Success: The input atalar (wk-LA) was accepted by the model, which is correct. [Stem][Plural]
+Success: The input this-is-not-a-good-input (wk-LA) was rejected by the model, which is correct. 
 Success: Check that the correct morphemes are selected: The input atalar (wk-LA) produced [Stem][Plural], which is correct.
 Success: Changing writing systems: The input atalar (wk-LA) produced (آتالار (wk-AR)), which is correct.
-Success: Suggestion 1: The input unknownlar (wk-LA) produced ([Stem], [Stem][Plural]), which is correct.
+Success: Suggest possible stems: The input unknownlar (wk-LA) produced ([Stem], [Stem][Plural]), which is correct.
 ```
 
 ## Notes
