@@ -31,9 +31,9 @@ The example below is `test-gallery.xml` from the repository (`examples/test-gall
             <should-be-accepted>no</should-be-accepted>
         </recognition-test>
 
-		<!-- The following two shorthands are equivalent to the two previous tests -->
-		<accept lang="wk-LA">atalar</accept>
-		<reject lang="wk-LA">this-is-not-a-good-input</reject>
+        <!-- The following two shorthands are equivalent to the two previous tests -->
+        <accept lang="wk-LA">atalar</accept>
+        <reject lang="wk-LA">this-is-not-a-good-input</reject>
 
         <!-- A parsing test checks whether the model produces correct
             morphological analyses of your input. The <label> elements
