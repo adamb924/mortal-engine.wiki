@@ -64,7 +64,7 @@ This is what the `<create-allomorphs>` tag looks like:
 					<match-expression lang="wk-LA">^u</match-expression>
 				</phonological-condition>
 			</when>
-			<!-- 'then replace word-final t with d' -->
+			<!-- 'then replace stem-final t with d' -->
 			<then>
 				<replace-this>
 					<form lang="wk-LA">t$</form>
@@ -81,3 +81,82 @@ This is what the `<create-allomorphs>` tag looks like:
 The tag is a bit verbose, but hopefully semantically meaningful. The `<create-allomorphs>` tag has at least one `<case>` tag. The `<case>` tag has `<when>` and `<then>` tags: _when_ this, _then_ do this. The `<when>` tag will contain [[constraints|Constraints on allomorphs]]. When those constraints are met, a new allomorph will be generated using the replacements in the `<then>` tag. The `<then>` tag has at least one `<replace-this>` and `<with-this>` pair. (It can have more than one as well.) This replacement will be used to generate the new allomorph.
 
 This tag has a declarative presentation rather than a procedural one. But if you wanted to describe it procedurally, you could say, “Create a new allomorph with the constraints in `<when>`. Its forms should based on the original allomorph, but performing the replacements in `<then>`.”
+
+There is a further twist here. The “original” allomorph is considered to be the “otherwise” allomorph, i.e., the allomorph that should be used if none of the other conditions are met. In the example above, the derived allomorph is given the constraint
+
+```xml
+<phonological-condition type="following">
+	<match-expression lang="wk-LA">^u</match-expression>
+</phonological-condition>
+```
+
+And the “original” allomorph is _automatically_ given the condition:
+ 
+```xml
+<not>
+	<phonological-condition type="following">
+		<match-expression lang="wk-LA">^u</match-expression>
+	</phonological-condition>
+</not>
+```
+It's automatic: you don't have to specify that the original morpheme is the otherwise morpheme.
+
+## 'Otherwise' alternatives
+As described above, you get the ‘otherwise’ morpheme automatically. To be painfully clear: it will be `not( or( any of the conditions in the cases ) )`.
+
+If you do not there to be an otherwise morpheme, you can include the `<no-otherwise/>` tag after your `<case>` tags:
+
+```xml
+<create-allomorphs>
+	<!-- in this example, there is a single case (and an implied 'otherwise' case) -->
+	<case>
+		<!-- 'when there is a following u' -->
+		<when>
+			<phonological-condition type="following">
+				<match-expression lang="wk-LA">^u</match-expression>
+			</phonological-condition>
+		</when>
+		<!-- 'then replace stem-final t with d' -->
+		<then>
+			<replace-this>
+				<form lang="wk-LA">t$</form>
+			</replace-this>
+			<with-this>
+				<form lang="wk-LA">d</form>
+			</with-this>
+		</then>
+	</case>
+	<no-otherwise/>
+</create-allomorphs>
+```
+
+If for some reason you wish to specify your own constraints for the otherwise morpheme, you can include the `<override-otherwise>` tag after your `<case>` tags. The following would be equivalent to the automatically-generated otherwise condition (and perhaps somewhat more efficient):
+
+```xml
+<create-allomorphs>
+	<!-- in this example, there is a single case (and an implied 'otherwise' case) -->
+	<case>
+		<!-- 'when there is a following u' -->
+		<when>
+			<phonological-condition type="following">
+				<match-expression lang="wk-LA">^u</match-expression>
+			</phonological-condition>
+		</when>
+		<!-- 'then replace stem-final t with d' -->
+		<then>
+			<replace-this>
+				<form lang="wk-LA">t$</form>
+			</replace-this>
+			<with-this>
+				<form lang="wk-LA">d</form>
+			</with-this>
+		</then>
+	</case>
+	<override-otherwise>
+		<phonological-condition type="following">
+			<match-expression lang="wk-LA">^[^u]</match-expression>
+		</phonological-condition>
+	</override-otherwise>
+</create-allomorphs>
+```
+
