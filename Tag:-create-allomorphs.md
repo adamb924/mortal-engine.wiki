@@ -164,4 +164,26 @@ If for some reason you wish to specify your own constraints for the otherwise mo
 An example with multiple `<case>` tags is given in [[examples/24-Create-Stem-Allomorphs-2.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/24-Create-Stem-Allomorphs-2.xml]]. In this example, there are two stem alternations: [t] becomes [d] before [u], and nasals become [ŋ] before [k]. There isn't really anything more conceptually difficult than that, so I won't paste the code here.
 
 # Shared create allomorphs
-Inasmuch as languages tend to use the same natural classes over and over, you're going to want to reuse your `<create-allomorphs>` tags. This is just like using [[shared constraints|Shared constraints]].
+Inasmuch as languages tend to use the same natural classes over and over, you're going to want to reuse your `<create-allomorphs>` tags. This is just like using [[shared constraints|Shared constraints]], but with the following differences:
+* Shared `<create-allomorphs>` tags are placed in the `<shared-create-allomorphs>` tag up top.
+* You refer to the shared tag with `<add-allomorphs>`, e.g., `<add-allomorphs with="harmony" />`.
+* In a stem tag, you can use either `<create-allomorphs>` or `<add-allomorphs>`. But...
+* In a morpheme tag, you can only use `<add-allomorphs>`.
+
+An example of the use of `<shared-create-allomorphs>` is given in  [[examples/14-Create-Allomorphs.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/14-Create-Allomorphs.xml]]. (This example behaves identically to [[examples/13-Shared-Conditions.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/13-Shared-Conditions.xml]].) Once the `<create-allomorphs>` tags are defined up above, it's easy to make them apply to any morpheme we want:
+
+```xml
+<morpheme label="Classifier">
+	<allomorph>
+		<form lang="wk-LA">e</form>
+	</allomorph>
+	<add-allomorphs with="harmony" />
+</morpheme>
+<morpheme label="Plural">
+	<optional/>
+	<allomorph>
+		<form lang="wk-LA">no</form>
+	</allomorph>
+	<add-allomorphs with="harmony" />
+</morpheme>
+```
