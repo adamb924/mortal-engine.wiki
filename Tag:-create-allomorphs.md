@@ -160,3 +160,7 @@ If for some reason you wish to specify your own constraints for the otherwise mo
 </create-allomorphs>
 ```
 
+## Multiple cases
+An example with multiple `<case>` tags is given in [[examples/24-Create-Stem-Allomorphs-2.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/24-Create-Stem-Allomorphs-2.xml]]. In this example, there are two stem alternations: [t] becomes [d] before [u], and nasals become [ŋ] before [k]. There isn't really anything more conceptually difficult than that, so I won't paste the code here.
+
+
