@@ -187,3 +187,84 @@ An example of the use of `<shared-create-allomorphs>` is given in  [[examples/14
 	<add-allomorphs with="harmony" />
 </morpheme>
 ```
+
+# More complex situations
+
+## Multiple `<create-allomorphs>` tags
+You can have more than one `<add-allomorphs>` tag in a morpheme. For instance, [[examples/15-Create-Allomorphs-2.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/15-Create-Allomorphs-2.xml]] has an example of a language with both vowel harmony and nasal place assimilation. These two patterns are defined in `<shared-create-allomorphs>`, and then applied to the same morpheme:
+
+```xml
+<morpheme label="Plural">
+	<optional/>
+	<allomorph>
+		<form lang="wk-LA">non</form>
+	</allomorph>
+	<!-- these two <add-allomorphs> will add all of the combinations of morphemes automatically -->
+	<add-allomorphs with="harmony" />
+	<add-allomorphs with="nasal-assimilation" />
+</morpheme>
+```
+Each of the `<add-allomorphs>` tags has two cases: an explictly defined case and an implied otherwise case. Consequently, the resulting morpheme has four allomorphs:
+
+```
+MorphemeNode(
+	Label: Plural
+	ID: 
+	Type: morpheme
+	Optional: true
+	Has optional completion path: false
+	4 allomorph(s),
+	Allomorph(Derived, 1 form(s),
+		 Use in generations: true,
+		(wk-LA, noŋ)
+		Tags: 
+		Constraints (2:
+			NotCondition (
+				Pointer to non-atr-harmony: FollowingPhonologicalCondition (1: .*[ɪɛɔ] (wk-LA))
+			)
+			FollowingPhonologicalCondition (1: ^[kg] (wk-LA))
+		)
+	)
+	Allomorph(Original, 1 form(s),
+		 Use in generations: true,
+		(wk-LA, non)
+		Tags: 
+		Constraints (2:
+			NotCondition (
+				Pointer to non-atr-harmony: FollowingPhonologicalCondition (1: .*[ɪɛɔ] (wk-LA))
+			)
+			NotCondition (
+				AndCondition (
+					NotCondition (
+						Pointer to non-atr-harmony: FollowingPhonologicalCondition (1: .*[ɪɛɔ] (wk-LA))
+					)
+					FollowingPhonologicalCondition (1: ^[kg] (wk-LA))
+				)
+			)
+		)
+	)
+	Allomorph(Derived, 1 form(s),
+		 Use in generations: true,
+		(wk-LA, nɔn)
+		Tags: 
+		Constraints (2:
+			NotCondition (
+				AndCondition (
+					Pointer to non-atr-harmony: FollowingPhonologicalCondition (1: .*[ɪɛɔ] (wk-LA))
+					FollowingPhonologicalCondition (1: ^[kg] (wk-LA))
+				)
+			)
+			Pointer to non-atr-harmony: FollowingPhonologicalCondition (1: .*[ɪɛɔ] (wk-LA))
+		)
+	)
+	Allomorph(Derived, 1 form(s),
+		 Use in generations: true,
+		(wk-LA, nɔŋ)
+		Tags: 
+		Constraints (2:
+			Pointer to non-atr-harmony: FollowingPhonologicalCondition (1: .*[ɪɛɔ] (wk-LA))
+			FollowingPhonologicalCondition (1: ^[kg] (wk-LA))
+		)
+	)
+)
+```
