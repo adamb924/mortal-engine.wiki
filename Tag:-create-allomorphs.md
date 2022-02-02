@@ -273,3 +273,120 @@ MorphemeNode(
 
 A closely related example is [[examples/16-Create-Allomorphs-3.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/16-Create-Allomorphs-3.xml]]. This is the same as the previous example, except that labial assimilation is added in as well.
 
+## Multiple writing systems
+The nasal place assimilation examples used above are expanded in [[examples/25-Create-Allomorphs-7.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/25-Create-Allomorphs-7.xml]], to show what happens when you have multiple alphabets. The toy problem is this: in the Latin orthography for Kiwakanda, nasal place assimilation is represented, but in the Arabic orthography, there is no special symbol for a velar nasal; the letter for [n] is used.
+
+Here is a regular lexical entry:
+```xml
+<stem>
+	<form lang="wk-LA">sit</form>
+	<form lang="wk-AR">سیت</form>
+	<tag>noun</tag>
+</stem>
+```
+Here we see that the velar nasal doesn't get a special letter:
+
+```xml
+<stem>
+	<form lang="wk-LA">kɔŋ</form>
+	<form lang="wk-AR">کون</form>
+	<tag>noun</tag>
+</stem>
+```
+Accordingly, in our `<create-allomorphs>` tag for nasal place assimilation, we have one case that handles labial place assimilation for both writing systems, and one case that handles velar place assimilation, only for the Latin alphabet:
+
+```xml
+<create-allomorphs id="nasal-assimilation">
+	<!-- velar assimilation only takes place in the Latin writing system -->
+	<case>
+		<when>
+			<phonological-condition type="following">
+				<match-expression lang="wk-LA">^[kg]</match-expression>
+			</phonological-condition>
+		</when>
+		<then>
+			<replace-this>
+				<form lang="wk-LA">n$</form>
+			</replace-this>
+			<with-this>
+				<form lang="wk-LA">ŋ</form>
+			</with-this>
+		</then>
+	</case>
+	<!-- labial assimilation takes place in both writing systems -->
+	<case>
+		<when>
+			<phonological-condition type="following">
+				<match-expression lang="wk-LA">^[pmb]</match-expression>
+				<match-expression lang="wk-AR">^[پمب]</match-expression>
+			</phonological-condition>
+		</when>
+		<then>
+			<replace-this>
+				<form lang="wk-LA">n$</form>
+				<form lang="wk-AR">ن$</form>
+			</replace-this>
+			<with-this>
+				<form lang="wk-LA">m</form>
+				<form lang="wk-AR">م</form>
+			</with-this>
+		</then>
+	</case>
+</create-allomorphs>
+```
+In the model dump, we see that we create three allomorphs, one with (wk-AR, نون),(wk-LA, non), one with (wk-AR, نون), (wk-LA, noŋ) (NB the Arabic is not different here), and one with (wk-AR, نوم), (wk-LA, nom):
+```
+MorphemeNode(
+	Label: Plural
+	ID: 
+	Type: morpheme
+	Optional: true
+	Has optional completion path: false
+	3 allomorph(s),
+	Allomorph(Original, 2 form(s), Use in generations: true,
+		(wk-AR, نون)
+		(wk-LA, non)
+		Tags: 
+		Constraints (1:
+			NotCondition (
+				OrCondition (
+					FollowingPhonologicalCondition (2: ^[پمب] (wk-AR); ^[pmb] (wk-LA))
+					FollowingPhonologicalCondition (1: ^[kg] (wk-LA))
+				)
+			)
+		)
+	)
+	Allomorph(Derived, 2 form(s), Use in generations: true,
+		(wk-AR, نون)
+		(wk-LA, noŋ)
+		Tags: 
+		Constraints (1:
+			FollowingPhonologicalCondition (1: ^[kg] (wk-LA))
+		)
+	)
+	Allomorph(Derived, 2 form(s), Use in generations: true,
+		(wk-AR, نوم)
+		(wk-LA, nom)
+		Tags: 
+		Constraints (1:
+			FollowingPhonologicalCondition (2: ^[پمب] (wk-AR); ^[pmb] (wk-LA))
+		)
+	)
+)
+```
+
+### Including only changed morphemes
+In the example above, we saw that a morpheme was generated with forms (wk-AR, نون) and (wk-LA, noŋ). If for some reason you wanted an allomorph with only the Latin orthography, then instead of `<case>` you would use `<case mode="include-only-changed-forms">`. This puts only those forms into an allomorph that were changed by the replacements. So we would get get:
+
+```
+Allomorph(Derived, 1 form(s), Use in generations: true,
+	(wk-LA, noŋ)
+	Tags: 
+	Constraints (1:
+		FollowingPhonologicalCondition (1: ^[kg] (wk-LA))
+	)
+)
+```
+
+### Creating duplicate allomorphs
+By default, if the replacements do not change at least one of the forms of the original allomorph, no additional allomorph will be created. If for some reason you want the duplicate, then you simply use `<case tolerate-duplicates="true">`. (This can be used with or without the `mode="include-only-changed-forms"` attribute.)
