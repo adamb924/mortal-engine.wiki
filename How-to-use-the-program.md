@@ -22,7 +22,7 @@ For how to work this out practically, see the document about [[workflow|Workflow
 ## Other command line options
 
 ```
-met farsi-tests.xml output.txt --verbose --model --log me-log.txt
+met farsi-tests.xml output.txt --verbose --model --log me-log.txt --inspect third-singular-possessive
 ```
 
 ### --verbose
@@ -30,6 +30,11 @@ By default, the output file will only show the results of test if they fail. If 
 
 ### --model
 The option will write a string representation to the output file. This is helpful if you want to, e.g., make sure that all of your stems are being loaded, or if you want to debug how you're creating allomorphs algorithmically.
+
+### --inspect
+The option will write a string representation of the node with specified the `id` attribute (here, `third-singular-possessive`) to the output file. This is like a `--model` dump, but for a single node rather than for the entire model.
+
+
 
 ### --check
 This option will perform various checks on the model, which I have no documented yet.
