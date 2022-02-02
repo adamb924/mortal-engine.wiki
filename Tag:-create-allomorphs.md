@@ -101,6 +101,8 @@ And the “original” allomorph is _automatically_ given the condition:
 ```
 It's automatic: you don't have to specify that the original morpheme is the otherwise morpheme.
 
+For another example of `<create-allomorphs>` in a `<stem-list>` tag, see [[examples/17-Create-Allomorphs-4.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/17-Create-Allomorphs-4.xml]].
+
 ## 'Otherwise' alternatives
 As described above, you get the ‘otherwise’ morpheme automatically. To be painfully clear: it will be `not( or( any of the conditions in the cases ) )`.
 
@@ -268,3 +270,6 @@ MorphemeNode(
 	)
 )
 ```
+
+A closely related example is [[examples/16-Create-Allomorphs-3.xml|https://github.com/adamb924/mortal-engine/blob/main/examples/16-Create-Allomorphs-3.xml]]. This is the same as the previous example, except that labial assimilation is added in as well.
+
