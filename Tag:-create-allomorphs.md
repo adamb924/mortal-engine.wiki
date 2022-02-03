@@ -1,6 +1,6 @@
 It is often helpful to create allomorphs automatically. One reason to do this would be that you're pulling allomorphs out of the lexicon, and you don't want to have to manually specify each allomorph for each stem. Another reason is that multiple morphemes participate in the same process, and you don't want to have to enter in those allomorphs manually.
 
-When working with this tag, you're going to want to be able to inspect the model, so make sure you're familiar with [how to use the command line utility to do that](https://github.com/adamb924/mortal-engine/wiki/How-to-use-the-program#--model).
+When working with this tag, you're going to want to be able to inspect the model, so make sure you're familiar with [how to use the command line utility to do that](https://github.com/adamb924/mortal-engine/wiki/How-to-use-the-program#--model). When I work with this tag, I find it easier to focus on analyzing the allomorphs that are created, by inspecting the model, than to judge by what tests succeed or fail. (The latter is just two many steps for me to do in my head.)
 
 # Creating allomorphs within stem tags
 
