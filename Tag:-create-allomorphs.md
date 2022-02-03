@@ -106,7 +106,7 @@ For another example of `<create-allomorphs>` in a `<stem-list>` tag, see [[examp
 ## 'Otherwise' alternatives
 As described above, you get the ‘otherwise’ morpheme automatically. To be painfully clear: it will be `not( or( any of the conditions in the cases ) )`.
 
-If you do not there to be an otherwise morpheme, you can include the `<no-otherwise/>` tag after your `<case>` tags:
+If you do not there to be an otherwise morpheme, you can include the `<no-otherwise/>` tag after your `<case>` tags. You might want to do that, for example, the original form was an abstract form that never actually surfaced in the language (an abstract underlying form, or an archiphoneme, etc.). Example code:
 
 ```xml
 <create-allomorphs>
@@ -293,7 +293,7 @@ Here we see that the velar nasal doesn't get a special letter:
 	<tag>noun</tag>
 </stem>
 ```
-Accordingly, in our `<create-allomorphs>` tag for nasal place assimilation, we have one case that handles labial place assimilation for both writing systems, and one case that handles velar place assimilation, only for the Latin alphabet:
+Accordingly, in our `<create-allomorphs>` tag for nasal place assimilation, we have one `<case>` that handles labial place assimilation for both writing systems, and one `<case>` that handles velar place assimilation only for the Latin alphabet:
 
 ```xml
 <create-allomorphs id="nasal-assimilation">
@@ -387,6 +387,9 @@ Allomorph(Derived, 1 form(s), Use in generations: true,
 	)
 )
 ```
+In allomorph above, a form in the Arabic writing system was not included, because the replacement rules did not change that form.
 
 ### Creating duplicate allomorphs
-By default, if the replacements do not change at least one of the forms of the original allomorph, no additional allomorph will be created. If for some reason you want the duplicate, then you simply use `<case tolerate-duplicates="true">`. (This can be used with or without the `mode="include-only-changed-forms"` attribute.)
+By default, if the replacements do not change at least one of the forms of the original allomorph, no additional allomorph will be created. If for some reason you an allomorph with the same form(s) as the original allomorph, then you simply use `<case tolerate-duplicates="true">`. This can be useful in cases where an allomorph appears in several different contexts, and you want to see each context in a separate allomorph.
+
+The attribute `tolerate-duplicates="true"` can be used with or without the `mode="include-only-changed-forms"` attribute.
