@@ -21,7 +21,7 @@ In terms of computational complexity, Mortal Engine allows you to define context
 # For Developers
 
 ## License
-Mortal Engine is released under the GNU General Public License v3.0.
+Mortal Engine is released under the GNU General Public License v3.0, the Lesser GNU General Public License v3.0, the Apache License, and the MIT License.
 
 ## Building
 Mortal Engine is written in C++. Its only dependency is [Qt](https://www.qt.io/), which you can download for free, and use under the LGPL license.
